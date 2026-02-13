@@ -14,8 +14,8 @@ REST API для управления клиентами и их контакта
 
 ## Как запустить через Docker
 
-1. Создай/отредактируй `.env` (пример уже есть в проекте).
-2. Запусти:
+
+1. Запусти:
 
 ```bash
 docker compose up --build
@@ -23,17 +23,17 @@ docker compose up --build
 
 Приложение:
 
-- Базовый URL API: `http://localhost:${APP_PORT}/api`
-- Swagger UI: `http://localhost:${APP_PORT}/swagger-ui.html`
+- Базовый URL API: `http://localhost:8080/api`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
 
-## Пошаговый пример
 
-Ниже пример через Postman.
+
+## Пример через Postman.
 
 1. Создай контакт:
 
 - **Method**: `POST`
-- **URL**: `http://localhost:${APP_PORT}/api/contacts`
+- **URL**: `http://localhost:8080/api/contacts`
 - **Headers**:
   - `Content-Type: application/json`
 - **Body**: `raw` -> `JSON`
@@ -41,7 +41,7 @@ docker compose up --build
 ```json
 {
   "phone": "+79990000000",
-  "email": "user@example.com"
+  "email": "user@example.ru"
 }
 ```
 
@@ -51,14 +51,14 @@ docker compose up --build
 {
   "id": 1,
   "phone": "+79990000000",
-  "email": "user@example.com"
+  "email": "user@example.ru"
 }
 ```
 
 2. Создай клиента и привяжи контакт по `contactId`:
 
 - **Method**: `POST`
-- **URL**: `http://localhost:${APP_PORT}/api/clients`
+- **URL**: `http://localhost:8080/api/clients`
 - **Headers**:
   - `Content-Type: application/json`
 - **Body**: `raw` -> `JSON`
@@ -73,15 +73,15 @@ docker compose up --build
 
 3. Проверь, что данные сохранились:
 
-- **Список контактов**: `GET http://localhost:${APP_PORT}/api/contacts`
-- **Список клиентов**: `GET http://localhost:${APP_PORT}/api/clients`
-- **Клиент по id**: `GET http://localhost:${APP_PORT}/api/clients/1`
+- **Список контактов**: `GET http://localhost:8080/api/contacts`
+- **Список клиентов**: `GET http://localhost:8080/api/clients`
+- **Клиент по id**: `GET http://localhost:8080/api/clients/1`
 
 ## Пример через Swagger UI
 
 1. Открой Swagger UI:
 
-`http://localhost:${APP_PORT}/swagger-ui.html`
+`http://localhost:8080/swagger-ui.html`
 
 2. В Swagger UI выбери, например, `POST /api/contacts`.
 
@@ -92,7 +92,7 @@ docker compose up --build
 ```json
 {
   "phone": "+79990000000",
-  "email": "user@example.com"
+  "email": "user@example.ru"
 }
 ```
 
